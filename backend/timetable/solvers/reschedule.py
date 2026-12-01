@@ -10,8 +10,9 @@ Steps
      `move_penalty` per event that ends up away from its original position, so SA only moves an
      unaffected class if that clearly improves the timetable (minimal perturbation).
 
-  5. Escalation: if clashes remain, run the same penalised SA once more with every class movable.
-     The move penalty still keeps the number of changed classes small.
+  5. Escalation: if clashes remain, let every class move: greedy clash repair followed by the
+     same penalised SA, retried up to 3 times. The move penalty still keeps the number of changed
+     classes small.
 
 Everything outside the neighbourhood stays exactly where it was (unless escalation was needed), so the published timetable
 changes as little as possible instead of being rebuilt from scratch.
@@ -19,6 +20,7 @@ changes as little as possible instead of being rebuilt from scratch.
 from __future__ import annotations
 
 import copy
+import random
 from dataclasses import dataclass, field
 from typing import Optional
 
@@ -26,9 +28,11 @@ from ..model import Timetable
 from ..problem import Problem
 from . import greedy, sa
 from .base import SolverResult
+from .common import repair
 
 MOVE_PENALTY = 20.0  # cost of moving one unaffected class; above most single soft gains
 POLISH_SECONDS = 3.0
+ESCALATION_ATTEMPTS = 3
 
 
 @dataclass
@@ -101,19 +105,26 @@ def reschedule(
         max_seconds=polish_seconds,
         max_reheats=0,
     )
-    if result.report.hard_violations:
+    attempt = 0
+    while result.report.hard_violations and attempt < ESCALATION_ATTEMPTS:
         # Escalation: the neighbourhood was too small (e.g. a big room closed and the remaining big
-        # rooms are used by other sections). Let every class move, still paying move_penalty
-        # per displaced class, so only the classes that really have to move will move.
-        result = sa.solve(
+        # rooms are used by other sections). Let every class move: first the greedy clash repair,
+        # then penalised SA. move_penalty still applies per displaced class, so only the classes
+        # that really have to move will move. Retried with a fresh seed if a clash survives.
+        attempt += 1
+        rng = random.Random(seed * 1000 + attempt)
+        start = repair(new_problem, result.timetable.copy(), rng)
+        candidate = sa.solve(
             new_problem,
-            seed=seed,
-            initial=result.timetable,
+            seed=seed * 1000 + attempt,
+            initial=start,
             original=tt,
             move_penalty=move_penalty,
             max_seconds=polish_seconds * 2,
-            max_reheats=0,
+            max_reheats=1,
         )
+        if candidate.report.total <= result.report.total:
+            result = candidate
     result.algorithm = "reschedule"
     result.runtime_s += placed.runtime_s
     return new_problem, result, affected

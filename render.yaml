@@ -1,0 +1,12 @@
+# Render blueprint: New + → Blueprint → pick this GitHub repo → Apply.
+# Gives a public https://<name>.onrender.com link for the "Demo web link" deliverable.
+services:
+  - type: web
+    name: timetable-scheduler
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: MAX_WORKERS # free instances have 512 MB RAM: run experiment seeds one after another
+        value: "1"

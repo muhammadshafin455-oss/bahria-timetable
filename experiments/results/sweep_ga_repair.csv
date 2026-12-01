@@ -1,3 +1,3 @@
 repair,soft_mean,soft_std,hard_mean,runtime_mean_s,feasible_rate
-True,391.2,14.6697,0,17.3455,1.0
-False,562.4,30.5336,0,2.9026,1.0
+True,518.4,17.7003,0,17.3475,1.0
+False,732.4,20.3175,0,2.7322,1.0

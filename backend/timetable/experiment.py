@@ -18,12 +18,18 @@ from .solvers import SOLVERS
 _pool: Optional[ProcessPoolExecutor] = None
 
 
+def _workers() -> int:
+    # MAX_WORKERS caps parallelism on small cloud machines (e.g. 1 on a free 512 MB instance).
+    env = os.environ.get("MAX_WORKERS")
+    return max(1, int(env)) if env else max(1, (os.cpu_count() or 2) // 2)
+
+
 def _executor() -> ProcessPoolExecutor:
     global _pool
     if _pool is None:
         # Half the logical cores: keeps per-run timings honest (no hyper-threading / efficiency-core
         # contention) while still running ~8 seeds at once on a typical laptop.
-        _pool = ProcessPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) // 2))
+        _pool = ProcessPoolExecutor(max_workers=_workers())
     return _pool
 
 
@@ -49,9 +55,8 @@ def run_one(problem: Problem, algorithm: str, seed: int, params: dict, weights: 
 def run_many(jobs: list[tuple[Problem, str, int, dict]]) -> list[dict]:
     """jobs = [(problem, algorithm, seed, params)] -> results in the same order."""
     weights, hw = dict(config.SOFT_WEIGHTS), config.HARD_WEIGHT
-    if len(jobs) == 1:
-        p, a, s, prm = jobs[0]
-        return [run_one(p, a, s, prm, weights, hw)]
+    if len(jobs) == 1 or _workers() == 1:
+        return [run_one(p, a, s, prm, weights, hw) for p, a, s, prm in jobs]
     pool = _executor()
     futures = [pool.submit(run_one, p, a, s, prm, weights, hw) for p, a, s, prm in jobs]
     return [f.result() for f in futures]
@@ -69,9 +74,12 @@ def stats(values: list[float]) -> dict[str, float]:
 def summarize(runs: list[dict]) -> dict[str, Any]:
     best = min(runs, key=lambda r: r["total"])
     violations: dict[str, float] = {}
+    soft_counts: dict[str, float] = {}
     for r in runs:
         for k, v in r["hard"].items():
             violations[k] = violations.get(k, 0) + v / len(runs)
+        for k, v in r["soft"].items():
+            soft_counts[k] = soft_counts.get(k, 0) + v / len(runs)
     return {
         "runs": len(runs),
         "hard": stats([r["hard_violations"] for r in runs]),
@@ -81,4 +89,5 @@ def summarize(runs: list[dict]) -> dict[str, Any]:
         "feasible_rate": sum(r["feasible"] for r in runs) / len(runs),
         "best_history": best["history"],
         "violations": {k: round(v, 2) for k, v in violations.items()},
+        "soft_violations": {k: round(v, 2) for k, v in soft_counts.items()},
     }

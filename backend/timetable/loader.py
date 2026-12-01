@@ -80,7 +80,7 @@ def load_dataset(folder, grid: Optional[Grid] = None) -> tuple[Problem, list[Iss
 
     teachers = _teachers(tables["teachers.csv"], grid, log)
     rooms = _rooms(tables["rooms.csv"], log)
-    sections = _sections(tables["sections.csv"], log)
+    sections = _sections(tables["sections.csv"], grid, log)
     courses = _courses(tables["courses.csv"], log)
     offerings = _offerings(tables["offerings.csv"], teachers, sections, courses, log)
     if not offerings:
@@ -146,13 +146,26 @@ def _parse_cells(text: str, grid: Grid, log: _Log, file: str, row: int) -> set[t
     return cells
 
 
+def _parse_preferences(text: str, grid: Grid, log: _Log, file: str, row: int, owner: str) -> set[str]:
+    """'no_early;day_off:fri' -> {"no_early", "day_off:Fri"}; unknown entries are reported and skipped."""
+    days = {d[:3].lower(): d for d in grid.days}
+    prefs: set[str] = set()
+    for p in filter(None, (x.strip().lower() for x in LIST_SEP.split(text or ""))):
+        if p in KNOWN_PREFERENCES:
+            prefs.add(p)
+        elif p.startswith("day_off:") and p.split(":", 1)[1][:3] in days:
+            prefs.add("day_off:" + days[p.split(":", 1)[1][:3]])
+        else:
+            log.warn(file, row, f"{owner}: unknown preference '{p}' ignored")
+    return prefs
+
+
 # ---------------------------------------------------------------- entity tables
 
 
 def _teachers(rows, grid: Grid, log: _Log) -> dict[str, Teacher]:
     out: dict[str, Teacher] = {}
     file = "teachers.csv"
-    day_names = {d.lower(): d for d in grid.days}
     for line, r in rows:
         tid = r["teacher_id"]
         if not tid:
@@ -166,14 +179,7 @@ def _teachers(rows, grid: Grid, log: _Log) -> dict[str, Teacher]:
         if max_load is None:
             max_load = 6 if part_time else 12
             log.warn(file, line, f"{tid}: missing max_load, assumed {max_load}")
-        prefs: set[str] = set()
-        for p in filter(None, (x.strip().lower() for x in LIST_SEP.split(r.get("preferences", "")))):
-            if p in KNOWN_PREFERENCES:
-                prefs.add(p)
-            elif p.startswith("day_off:") and p.split(":", 1)[1][:3] in {d[:3] for d in day_names}:
-                prefs.add("day_off:" + next(v for k, v in day_names.items() if k[:3] == p.split(":", 1)[1][:3]))
-            else:
-                log.warn(file, line, f"{tid}: unknown preference '{p}' ignored")
+        prefs = _parse_preferences(r.get("preferences", ""), grid, log, file, line, tid)
         out[tid] = Teacher(
             id=tid,
             name=r["name"] or tid,
@@ -208,7 +214,7 @@ def _rooms(rows, log: _Log) -> list[Room]:
     return out
 
 
-def _sections(rows, log: _Log) -> dict[str, Section]:
+def _sections(rows, grid: Grid, log: _Log) -> dict[str, Section]:
     out: dict[str, Section] = {}
     file = "sections.csv"
     for line, r in rows:
@@ -220,7 +226,8 @@ def _sections(rows, log: _Log) -> dict[str, Section]:
         if size is None:
             size = 50
             log.warn(file, line, f"{sid}: missing size, assumed worst case {size}")
-        out[sid] = Section(sid, r.get("name") or sid, size)
+        prefs = _parse_preferences(r.get("preferences", ""), grid, log, file, line, sid)
+        out[sid] = Section(sid, r.get("name") or sid, size, prefs)
     return out
 
 

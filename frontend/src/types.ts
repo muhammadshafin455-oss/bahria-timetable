@@ -1,7 +1,7 @@
 export type Kind = "lecture" | "lab";
 export type Algorithm = "greedy" | "ga" | "sa";
 export type ViewMode = "section" | "teacher" | "room";
-export type Flag = "teacher_clash" | "room_clash" | "section_clash" | "preference" | "last_slot";
+export type Flag = "teacher_clash" | "room_clash" | "section_clash" | "preference" | "student_preference" | "last_slot";
 
 export interface Issue {
   severity: "error" | "warning";
@@ -42,7 +42,7 @@ export interface DatasetSummary {
   grid: GridInfo;
   teachers: TeacherInfo[];
   rooms: RoomInfo[];
-  sections: { id: string; name: string; size: number }[];
+  sections: { id: string; name: string; size: number; preferences: string[] }[];
   courses: { id: string; title: string; credit_hours: number; kind: Kind }[];
 }
 
@@ -89,7 +89,7 @@ export interface TeacherStat {
 
 export interface Analysis {
   teachers: TeacherStat[];
-  sections: { id: string; name: string; hours: number; days: number; gaps: number; rooms: number }[];
+  sections: { id: string; name: string; hours: number; days: number; gaps: number; rooms: number; buildings: number }[];
   rooms: { id: string; name: string; kind: Kind; closed: boolean; used: number; available: number; pct: number }[];
   heatmap: number[][];
 }
@@ -141,6 +141,7 @@ export interface CompareRow {
   feasible_rate?: number;
   best_history?: number[];
   violations?: Record<string, number>;
+  soft_violations?: Record<string, number>;
 }
 
 export type AlgorithmDefaults = Record<Algorithm, Record<string, number | boolean | string>>;

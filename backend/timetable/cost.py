@@ -96,15 +96,11 @@ def evaluate(
                 section_day[(sec, d)].add(s)
                 section_rooms[(sec, d)].add(r)
 
-        prefs = teacher.preferences
-        if "no_early" in prefs and slot == 0:
-            soft["teacher_preference"] += 1
-        if "no_late" in prefs and last >= S - 1:
-            soft["teacher_preference"] += 1
-        if day < grid.n_days and f"day_off:{grid.days[day]}" in prefs:
-            soft["teacher_preference"] += 1
+        soft["teacher_preference"] += preference_hits(teacher.preferences, grid, day, slot, last)
         if e.kind == LECTURE and last == S - 1:
             soft["theory_last_slot"] += 1
+        for sec in e.section_ids:
+            soft["student_preference"] += preference_hits(problem.sections[sec].preferences, grid, day, slot, last)
         offering_days[e.offering_id].append(day)
 
     hard["teacher_clash"] = _excess(teacher_occ)
@@ -115,6 +111,7 @@ def evaluate(
         soft["section_gaps"] += _gaps(slots, d, grid)
         soft["consecutive_overload"] += _overload(slots)
         soft["room_changes"] += len(section_rooms[(sec, d)]) - 1
+        soft["building_changes"] += len({problem.rooms[r].building for r in section_rooms[(sec, d)]}) - 1
     for slots in teacher_day.values():
         soft["consecutive_overload"] += _overload(slots)
     for days in offering_days.values():
@@ -130,6 +127,16 @@ def evaluate(
     hard_total = sum(hard.values())
     soft_total = sum(weights.get(k, 0.0) * v for k, v in soft.items())
     return CostReport(hard, soft, hard_total, round(soft_total, 3), round(hard_weight * hard_total + soft_total, 3))
+
+
+def preference_hits(prefs: set[str], grid: Grid, day: int, slot: int, last: int) -> int:
+    """How many of the given time preferences a class at (day, slot..last) breaks."""
+    if not prefs:
+        return 0
+    hits = ("no_early" in prefs and slot == 0) + ("no_late" in prefs and last >= grid.slots_per_day - 1)
+    if day < grid.n_days and f"day_off:{grid.days[day]}" in prefs:
+        hits += 1
+    return hits
 
 
 def _excess(counter: Counter) -> int:

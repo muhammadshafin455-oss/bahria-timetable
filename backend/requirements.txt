@@ -6,3 +6,4 @@ numpy>=1.26
 matplotlib>=3.8
 pytest>=8.0
 httpx>=0.27
+ortools>=9.8  # optional: only for scripts/benchmark_ortools.py

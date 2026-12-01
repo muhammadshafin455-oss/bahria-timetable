@@ -1,9 +1,9 @@
 course_id,title,credit_hours,type
-C001,Programming Fundamentals 1,3,lecture
+C001,Programming Fundamentals 1,3,THEORY
 C002,Object Oriented Programming 1,3,lecture
 C003,Data Structures 1,3,lecture
 C004,Algorithms 1,3,lecture
-C005,Discrete Mathematics 1,3,lecture
+C005,Discrete Mathematics 1,3, lecture
 C006,Calculus 1,3,lecture
 C007,Linear Algebra 1,2,lecture
 C008,AI Lab 1,1,lab
@@ -21,7 +21,7 @@ C019,Web Engineering Lab 2,1,lab
 C020,Computer Organization Lab 2,1,lab
 C021,Human Computer Interaction 1,3,lecture
 C022,Technical Writing 1,3,lecture
-C023,Islamic Studies 1,3,THEORY
+C023,Islamic Studies 1,3,lecture
 C024,Pakistan Studies 1,3,lecture
 C025,Professional Practices 1,2,lecture
 C026,Cloud Computing 1,3,lecture
@@ -33,11 +33,11 @@ C031,Parallel Computing 1,3,lecture
 C032,Entrepreneurship 1,3,lecture
 C033,Programming Fundamentals 2,3,lecture
 C034,Object Oriented Programming 2,2,lecture
-C035,Data Structures 2,3,lecture
+C035,Data Structures 2,3, lecture
 C036,Algorithms 2,3,lecture
 C037,Discrete Mathematics 2,3,lecture
 C038,AI Lab 4,1,lab
-C039,Web Engineering Lab 4,1,practical
+C039,Web Engineering Lab 4,1,lab
 C040,Computer Organization Lab 4,1,lab
 C041,Digital Logic Design 2,2,lecture
 C042,Computer Organization 2,3,lecture
@@ -52,7 +52,7 @@ C050,Computer Organization Lab 5,1,lab
 C051,Information Security 2,3,lecture
 C052,Web Engineering 2,2,lecture
 C053,Human Computer Interaction 2,3,lecture
-C054,Technical Writing 2,2,lecture
+C054,Technical Writing 2,2,THEORY
 C055,Islamic Studies 2,3,lecture
 C056,Pakistan Studies 2,3,lecture
 C057,Professional Practices 2,3,lecture
@@ -82,8 +82,8 @@ C080,Computer Organization Lab 8,1,lab
 C081,Theory of Automata 3,3,lecture
 C082,Compiler Construction 3,3,lecture
 C083,Information Security 3,3,lecture
-C084,Web Engineering 3,3,THEORY
-C085,Human Computer Interaction 3,2,lecture
+C084,Web Engineering 3,3,lecture
+C085,Human Computer Interaction 3,2,Lecture
 C086,Technical Writing 3,3,lecture
 C087,Islamic Studies 3,3,lecture
 C088,AI Lab 9,1,lab
@@ -103,7 +103,7 @@ C101,Discrete Mathematics 4,3,lecture
 C102,Calculus 4,2,lecture
 C103,Linear Algebra 4,2,lecture
 C104,Probability & Statistics 4,3,lecture
-C105,Digital Logic Design 4,3,Lecture
+C105,Digital Logic Design 4,3,lecture
 C106,Computer Organization 4,3,lecture
 C107,Operating Systems 4,2,lecture
 C108,AI Lab 11,1,lab
@@ -113,10 +113,10 @@ C111,Artificial Intelligence 4,3,lecture
 C112,Machine Learning 4,3,lecture
 C113,Theory of Automata 4,3,lecture
 C114,Compiler Construction 4,3,lecture
-C115,Information Security 4,3,THEORY
-C116,Web Engineering 4,3,Lecture
+C115,Information Security 4,3,lecture
+C116,Web Engineering 4,3,lecture
 C117,Human Computer Interaction 4,2,lecture
-C118,AI Lab 12,1,lab
+C118,AI Lab 12,1,LAB
 C119,Web Engineering Lab 12,1,lab
 C120,Computer Organization Lab 12,1,lab
 C121,Professional Practices 4,3,lecture
