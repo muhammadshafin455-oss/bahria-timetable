@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/*
+ * THEMING
+ * Light mode uses Tailwind's default palette. Dark mode redefines the same colour variables
+ * under :root[data-theme="dark"], so every component switches theme without per-class dark:
+ * variants:
+ *   slate   neutral scale, inverted (50 = darkest surface tint, 900 = primary text)
+ *   white   card / panel surface
+ *   indigo  the single brand accent; status colours get dark tints + readable text shades
+ * --on-accent is the text colour placed on the accent (buttons, logo).
+ */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --on-accent: #ffffff;
+  --canvas: #f6f7f9;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0e1015;
+
+  --color-white: #16181f;
+
+  --color-slate-50: #12141a;
+  --color-slate-100: #1b1e26;
+  --color-slate-200: #262a34;
+  --color-slate-300: #343945;
+  --color-slate-400: #5d6474;
+  --color-slate-500: #8b92a3;
+  --color-slate-600: #a5abba;
+  --color-slate-700: #c5cad5;
+  --color-slate-800: #dde1e8;
+  --color-slate-900: #eceef2;
+  --color-slate-950: #f7f8fa;
+
+  --color-indigo-50: #1c1f38;
+  --color-indigo-100: #24284a;
+  --color-indigo-200: #333a6b;
+  --color-indigo-300: #4a529a;
+  --color-indigo-400: #7f89f0;
+  --color-indigo-500: #6d78ec;
+  --color-indigo-600: #6470e8;
+  --color-indigo-700: #a3abf7;
+  --color-indigo-800: #c3c8fa;
+  --color-indigo-900: #e0e3fd;
+
+  --color-emerald-50: #102820;
+  --color-emerald-100: #13332a;
+  --color-emerald-200: #1d4a3b;
+  --color-emerald-500: #34c48f;
+  --color-emerald-600: #4ad39f;
+  --color-emerald-700: #7ee2bb;
+  --color-emerald-800: #b4f0d6;
+
+  --color-rose-50: #2c1519;
+  --color-rose-100: #3a1a20;
+  --color-rose-200: #5a2731;
+  --color-rose-500: #f0697f;
+  --color-rose-600: #f27a8e;
+  --color-rose-700: #f8a5b2;
+  --color-rose-800: #fcc9d1;
+
+  --color-amber-50: #2a2112;
+  --color-amber-100: #372b15;
+  --color-amber-200: #57431c;
+  --color-amber-500: #e9a93a;
+  --color-amber-600: #f0b955;
+  --color-amber-700: #f5cf86;
+  --color-amber-800: #fae2b3;
+
+  --color-violet-50: #241d3a;
+  --color-violet-100: #2e2549;
+  --color-violet-200: #45387a;
+  --color-violet-500: #9d85f2;
+  --color-violet-600: #ab96f5;
+  --color-violet-700: #c9baf9;
+}
+
+body {
+  @apply text-slate-900 antialiased;
+  background: var(--canvas);
+  font-feature-settings: "cv11", "ss01";
+  transition: background-color 0.2s ease;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-indigo-500) 25%, transparent);
+}
+
+.blocked-cell {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--color-slate-50) 0,
+    var(--color-slate-50) 6px,
+    var(--color-slate-100) 6px,
+    var(--color-slate-100) 12px
+  );
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-slide-in {
+  animation: slide-in 0.18s ease-out;
+}
+
+@keyframes progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+.animate-progress {
+  animation: progress 1.2s ease-in-out infinite;
+}
+
+/* Printing always uses the light palette, whatever the screen theme. */
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --canvas: #ffffff;
+    --color-white: #ffffff;
+    --color-slate-50: #f8fafc;
+    --color-slate-100: #f1f5f9;
+    --color-slate-200: #e2e8f0;
+    --color-slate-300: #cbd5e1;
+    --color-slate-400: #94a3b8;
+    --color-slate-500: #64748b;
+    --color-slate-600: #475569;
+    --color-slate-700: #334155;
+    --color-slate-800: #1e293b;
+    --color-slate-900: #0f172a;
+    --color-indigo-50: #eef2ff;
+    --color-indigo-200: #c7d2fe;
+    --color-indigo-500: #6366f1;
+    --color-indigo-700: #4338ca;
+    --color-emerald-50: #ecfdf5;
+    --color-emerald-200: #a7f3d0;
+    --color-emerald-500: #10b981;
+    --color-emerald-700: #047857;
+  }
+}

@@ -1,0 +1,7 @@
+room_id,name,capacity,type,building
+R01,Room 01,60 seats,lecture,Block A
+R02,Room 02,60,lecture,Block B
+R03,Room 03,50,lecture,Block A
+R04,Room 04,50,lecture,Block B
+L01,Lab 01,50,lab,Block C
+L02,Lab 02,50,lab,Block C
