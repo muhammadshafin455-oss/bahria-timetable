@@ -1,33 +1,33 @@
 course_id,title,credit_hours,type
-C001,Programming Fundamentals 1,3,lecture
+C001,Programming Fundamentals 1,3,Lecture
 C002,Object Oriented Programming 1,3,lecture
 C003,Data Structures 1,3,lecture
 C004,Algorithms 1,3,lecture
 C005,Discrete Mathematics 1,3,lecture
 C006,Calculus 1,3,lecture
-C007,Linear Algebra 1,2,THEORY
+C007,Linear Algebra 1,2,lecture
 C008,AI Lab 1,1,lab
 C009,Web Engineering Lab 1,1,lab
-C010,Computer Organization Lab 1,1,lab
+C010,Computer Organization Lab 1,1,LAB
 C011,Operating Systems 1,3,lecture
 C012,Database Systems 1,3,lecture
 C013,Computer Networks 1,3,lecture
 C014,Software Engineering 1,3,lecture
-C015,Artificial Intelligence 1,3,lecture
-C016,Machine Learning 1,3,THEORY
+C015,Artificial Intelligence 1,3,Lecture
+C016,Machine Learning 1,3,lecture
 C017,Theory of Automata 1,3,lecture
-C018,AI Lab 2,1,lab
+C018,AI Lab 2,1, Lab 
 C019,Web Engineering Lab 2,1,lab
 C020,Computer Organization Lab 2,1,lab
 C021,Human Computer Interaction 1,3,lecture
-C022,Technical Writing 1,3,lecture
+C022,Technical Writing 1,3,THEORY
 C023,Islamic Studies 1,3,lecture
-C024,Pakistan Studies 1,3,Lecture
+C024,Pakistan Studies 1,3,lecture
 C025,Professional Practices 1,2,lecture
 C026,Cloud Computing 1,3,lecture
 C027,Data Mining 1,2,lecture
 C028,AI Lab 3,1,lab
-C029,Web Engineering Lab 3,1, Lab 
+C029,Web Engineering Lab 3,1,lab
 C030,Computer Organization Lab 3,1,lab
 C031,Parallel Computing 1,3,lecture
 C032,Entrepreneurship 1,3,lecture
@@ -37,15 +37,15 @@ C035,Data Structures 2,3,lecture
 C036,Algorithms 2,3,lecture
 C037,Discrete Mathematics 2,3,lecture
 C038,AI Lab 4,1,lab
-C039,Web Engineering Lab 4,1,lab
+C039,Web Engineering Lab 4,1,practical
 C040,Computer Organization Lab 4,1,lab
 C041,Digital Logic Design 2,2,lecture
 C042,Computer Organization 2,3,lecture
 C043,Operating Systems 2,2,lecture
-C044,Database Systems 2,3, lecture
+C044,Database Systems 2,3,lecture
 C045,Computer Networks 2,3,lecture
 C046,Software Engineering 2,2,lecture
 C047,Artificial Intelligence 2,3,lecture
 C048,AI Lab 5,1,lab
 C049,Web Engineering Lab 5,1,lab
-C050,Computer Organization Lab 5,1,practical
+C050,Computer Organization Lab 5,1,lab

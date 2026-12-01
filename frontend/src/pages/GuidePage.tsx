@@ -80,6 +80,7 @@ const MAPPING: [string, string, string][] = [
   ["Task 4: Error analysis", "Experiments → Error analysis", "Which constraints are violated most often"],
   ["Task 5: Ethics / fairness", "Analysis → Teacher fairness, Weights page", "Who gets the bad slots, transparency of weights"],
   ["Bonus: Explanation feature", "Timetable → Could not be placed", "Why a session could not be assigned"],
+  ["Bonus: Off-the-shelf solver benchmark", "Report (scripts/benchmark_ortools.py)", "GA/SA vs Google OR-Tools CP-SAT table and chart"],
   ["Bonus: Violation highlighting", "Timetable grid", "Clashes in red, soft issues flagged"],
 ];
 

@@ -17,13 +17,25 @@ python scripts/generate_dataset.py --out data/scale_50 --scale 0.5
 python scripts/generate_dataset.py --out data/scale_150 --scale 1.5
 uvicorn timetable.api:app --reload                             # http://127.0.0.1:8000/docs
 pytest                                                         # tests (12)
-python scripts/run_experiments.py                              # reproduce all report tables + figures
+python scripts/run_experiments.py                              # reproduce all report tables + figures (~8 min)
+python scripts/benchmark_ortools.py                            # bonus: compare against Google OR-Tools CP-SAT
 
 # Frontend (terminal 2)
 cd frontend
 npm install
 npm run dev                                                    # http://localhost:5173
 ```
+
+## Deploy (public web link)
+
+The repository is ready for [Render](https://render.com) (free tier):
+
+1. Sign in to Render with GitHub.
+2. **New + → Blueprint** → choose this repository → **Apply**. Render reads `render.yaml` and builds the `Dockerfile`.
+3. After the build (~5 min) the app is live at `https://timetable-scheduler-<id>.onrender.com`. One URL serves the UI and the API.
+
+Free instances sleep when idle, so the first visit takes about a minute to wake up. Run the heavy experiments locally.
+Any Docker host works too: `docker build -t timetable . && docker run -p 8000:8000 timetable`.
 
 ## Layout
 
@@ -47,6 +59,8 @@ backend/
     api.py           REST API used by the UI
   scripts/generate_dataset.py   realistic, deliberately messy synthetic data at any scale
   scripts/run_experiments.py    all Task 4 experiments → experiments/results/*.csv + fig_*.png
+  scripts/benchmark_ortools.py  bonus benchmark against Google OR-Tools CP-SAT
+  data/README.md                dataset description (columns, construction, injected data problems)
   tests/
 experiments/results/            generated tables and figures for the report
 frontend/src/

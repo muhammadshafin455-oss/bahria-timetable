@@ -8,6 +8,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from . import config
@@ -312,7 +313,7 @@ def _summary(p: Problem):
             {"id": r.id, "name": r.name, "kind": r.kind, "capacity": r.capacity, "building": r.building, "closed": r.closed}
             for r in p.rooms
         ],
-        "sections": [{"id": s.id, "name": s.name, "size": s.size} for s in p.sections.values()],
+        "sections": [{"id": s.id, "name": s.name, "size": s.size, "preferences": sorted(s.preferences)} for s in p.sections.values()],
         "courses": [
             {"id": c.id, "title": c.title, "credit_hours": c.credit_hours, "kind": c.kind} for c in p.courses.values()
         ],
@@ -362,3 +363,10 @@ def _serialize(p: Problem, result: SolverResult):
         "unassigned": unassigned,
         "analysis": analyse(p, tt),
     }
+
+
+# In production (Docker / Render) the built React app is served from the same origin, so the whole
+# system is one web service and one link. In development Vite serves the UI instead.
+FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+if FRONTEND_DIST.is_dir():
+    app.mount("/", StaticFiles(directory=FRONTEND_DIST, html=True), name="frontend")

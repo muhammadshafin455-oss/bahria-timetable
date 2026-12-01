@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { api } from "../api";
 import { ConvergenceChart, GroupedBars, MultiLine } from "../components/Charts";
 import { Badge, Button, Card, EmptyState, PageHeader, cx, fmt, inputClass } from "../components/ui";
-import { ALGORITHMS, HARD_LABELS, PARAM_INFO, SWEEP_SUGGESTIONS } from "../labels";
+import { ALGORITHMS, HARD_LABELS, PARAM_INFO, SOFT_INFO, SWEEP_SUGGESTIONS } from "../labels";
 import { useStore } from "../store";
 import type { Algorithm, AlgorithmDefaults, CompareRow, Stats } from "../types";
 
@@ -185,7 +185,7 @@ export function ExperimentsPage() {
                   />
                   <p className="mt-2 text-xs text-slate-500">x-axis: SA temperature steps / GA generations.</p>
                 </Card>
-                <Card title="Error analysis" subtitle="Average hard violations per run, by type" padded={false}>
+                <Card title="Error analysis" subtitle="Average violations per run, by constraint" padded={false}>
                   <ErrorTable rows={ok} />
                 </Card>
               </div>
@@ -414,32 +414,51 @@ function ResultRow({ r, best }: { r: CompareRow; best?: number }) {
 }
 
 function ErrorTable({ rows }: { rows: CompareRow[] }) {
-  const keys = Object.keys(HARD_LABELS).filter((k) => rows.some((r) => (r.violations?.[k] ?? 0) > 0));
-  if (!keys.length) return <p className="p-5 text-sm text-emerald-700">No hard violations in any run.</p>;
+  const hardKeys = Object.keys(HARD_LABELS).filter((k) => rows.some((r) => (r.violations?.[k] ?? 0) > 0));
+  const softKeys = Object.keys(SOFT_INFO).filter((k) => rows.some((r) => (r.soft_violations?.[k] ?? 0) > 0));
+  const section = (title: string, keys: string[], pick: (r: CompareRow, k: string) => number, label: (k: string) => string) => (
+    <>
+      <tr className="bg-slate-50">
+        <td colSpan={rows.length + 1} className="px-5 py-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          {title}
+        </td>
+      </tr>
+      {keys.length === 0 ? (
+        <tr>
+          <td colSpan={rows.length + 1} className="px-5 py-2.5 text-emerald-700">
+            None in any run
+          </td>
+        </tr>
+      ) : (
+        keys.map((k) => (
+          <tr key={k}>
+            <td className="px-5 py-2">{label(k)}</td>
+            {rows.map((r, i) => (
+              <td key={i} className="px-3 py-2 tabular-nums">
+                {fmt(pick(r, k), 1)}
+              </td>
+            ))}
+          </tr>
+        ))
+      )}
+    </>
+  );
   return (
-    <div className="overflow-x-auto">
+    <div className="max-h-[420px] overflow-auto">
       <table className="w-full text-sm">
-        <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+        <thead className="sticky top-0 bg-white text-left text-xs uppercase tracking-wide text-slate-500">
           <tr>
             <th className="px-5 py-2.5">Constraint</th>
             {rows.map((r, i) => (
-              <th key={i} className="px-3 py-2.5">
+              <th key={i} className="whitespace-nowrap px-3 py-2.5">
                 {short(r.algorithm)} · {r.dataset}
               </th>
             ))}
           </tr>
         </thead>
         <tbody className="divide-y divide-slate-100">
-          {keys.map((k) => (
-            <tr key={k}>
-              <td className="px-5 py-2.5">{HARD_LABELS[k]}</td>
-              {rows.map((r, i) => (
-                <td key={i} className="px-3 py-2.5 tabular-nums">
-                  {r.violations?.[k] ?? 0}
-                </td>
-              ))}
-            </tr>
-          ))}
+          {section("Hard constraints", hardKeys, (r, k) => r.violations?.[k] ?? 0, (k) => HARD_LABELS[k])}
+          {section("Soft constraints (count)", softKeys, (r, k) => r.soft_violations?.[k] ?? 0, (k) => SOFT_INFO[k]?.label ?? k)}
         </tbody>
       </table>
     </div>

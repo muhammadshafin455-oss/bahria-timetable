@@ -36,6 +36,9 @@ class Section:
     id: str
     name: str
     size: int
+    # Student demands submitted to the department, same vocabulary as teacher preferences:
+    # "no_early", "no_late", "day_off:Fri".
+    preferences: set[str] = field(default_factory=set)
 
 
 @dataclass

@@ -192,6 +192,7 @@ export function AnalysisPage() {
                   <th className="px-3 py-2.5">Days on campus</th>
                   <th className="px-3 py-2.5">Idle gaps</th>
                   <th className="px-3 py-2.5">Rooms used</th>
+                  <th className="px-3 py-2.5">Buildings</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -204,6 +205,7 @@ export function AnalysisPage() {
                       <Badge tone={s.gaps === 0 ? "emerald" : s.gaps <= 3 ? "amber" : "rose"}>{s.gaps}</Badge>
                     </td>
                     <td className="px-3 py-2 tabular-nums">{s.rooms}</td>
+                    <td className="px-3 py-2 tabular-nums">{s.buildings}</td>
                   </tr>
                 ))}
               </tbody>

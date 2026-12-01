@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 
-from .cost import _gaps
+from .cost import _gaps, preference_hits
 from .model import LECTURE, Grid, Teacher, Timetable
 from .problem import Problem
 from .solvers.base import Occupancy
@@ -53,6 +53,8 @@ def entry_flags(p: Problem, tt: Timetable) -> dict[int, list[str]]:
         last = slot + e.length - 1
         if preference_violations(p.teachers[e.teacher_id], p.grid, day, slot, last):
             f.append("preference")
+        if any(preference_hits(p.sections[sec].preferences, p.grid, day, slot, last) for sec in e.section_ids):
+            f.append("student_preference")
         if e.kind == LECTURE and last == S - 1:
             f.append("last_slot")
         flags[e.index] = f
@@ -144,6 +146,7 @@ def analyse(p: Problem, tt: Timetable) -> dict:
             "days": len(days),
             "gaps": sum(_gaps(sec_day[(sec.id, d)], d, grid) for d in days),
             "rooms": len(sec_rooms[sec.id]),
+            "buildings": len({p.rooms[r].building for r in sec_rooms[sec.id]}),
         })
     available = grid.n_slots - len(grid.blocked)
     rooms = [

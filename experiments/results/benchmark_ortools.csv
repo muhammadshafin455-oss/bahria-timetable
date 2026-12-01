@@ -1,0 +1,13 @@
+dataset,sessions,solver,status,hard_violations,soft_penalty,runtime_s
+scale_50,99,or-tools cp-sat,OPTIMAL,0,413.0,1.76
+scale_50,99,greedy,mean of seeds,2.9,370.5,0.0168
+scale_50,99,ga,mean of seeds,0,209.1,10.5615
+scale_50,99,sa,mean of seeds,0,162.5,9.191
+base,192,or-tools cp-sat,OPTIMAL,0,695.0,10.61
+base,192,greedy,mean of seeds,0,766.6,0.0652
+base,192,ga,mean of seeds,0,519.6,28.1079
+base,192,sa,mean of seeds,0,325.1,12.3118
+scale_150,283,or-tools cp-sat,OPTIMAL,0,990.0,22.77
+scale_150,283,greedy,mean of seeds,0,1106.9,0.2903
+scale_150,283,ga,mean of seeds,0,829.8,53.7558
+scale_150,283,sa,mean of seeds,0,483.2,12.1431

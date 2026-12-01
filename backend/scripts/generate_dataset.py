@@ -68,6 +68,8 @@ def generate(scale: float, seed: int) -> dict[str, list[dict]]:
             "section_id": f"S{i + 1:02d}",
             "name": f"{programs[i % 3]}-{i % 8 + 1}{'AB'[i // 24 % 2]}",
             "size": 50 if rng.random() < 0.35 else 25,
+            # Student demands collected by the department (~30% of sections submitted one).
+            "preferences": rng.choice(["no_early", "no_late", "day_off:Fri", "no_early;day_off:Fri"]) if rng.random() < 0.3 else "",
         })
 
     rooms = [

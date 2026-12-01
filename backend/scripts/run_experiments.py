@@ -24,6 +24,7 @@ import matplotlib  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
+from timetable import config  # noqa: E402
 from timetable.experiment import run_many, summarize  # noqa: E402
 from timetable.loader import load_dataset  # noqa: E402
 
@@ -74,6 +75,23 @@ def comparison(seeds: int) -> None:
     hard_keys = sorted({k for s in summary.values() for k in s["violations"]})
     write_csv(OUT / "error_analysis.csv", ["dataset", "algorithm", *hard_keys],
               [[ds, alg, *[s["violations"].get(k, 0) for k in hard_keys]] for (ds, alg), s in summary.items()])
+
+    # Error analysis, soft side: average violation COUNT per constraint, and its weighted share.
+    soft_keys = list(config.SOFT_WEIGHTS)
+    write_csv(OUT / "soft_analysis.csv", ["dataset", "algorithm", *soft_keys],
+              [[ds, alg, *[s["soft_violations"].get(k, 0) for k in soft_keys]] for (ds, alg), s in summary.items()])
+    fig, ax = plt.subplots(figsize=(9, 4.2))
+    width = 0.27
+    for k, alg in enumerate(ALGORITHMS):
+        vals = [summary[("base", alg)]["soft_violations"].get(key, 0) * config.SOFT_WEIGHTS[key] for key in soft_keys]
+        ax.barh([y + (k - 1) * width for y in range(len(soft_keys))], vals, width, color=COLORS[alg], label=NAMES[alg])
+    ax.set_yticks(range(len(soft_keys)), [k.replace("_", " ") for k in soft_keys])
+    ax.invert_yaxis()
+    ax.set(title="Error analysis: weighted soft penalty by constraint (base, mean of seeds)", xlabel="penalty contribution")
+    ax.grid(axis="x", alpha=0.3)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(OUT / "fig_soft_breakdown.png", dpi=160)
 
     # Convergence on the base dataset (best run of each metaheuristic)
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))

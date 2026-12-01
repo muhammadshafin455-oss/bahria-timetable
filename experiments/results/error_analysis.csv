@@ -1,5 +1,5 @@
 dataset,algorithm,blocked_slot,lab_split,room_capacity,room_clash,room_type,section_clash,teacher_clash,teacher_unavailable,unassigned_hours
-scale_50,greedy,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.2
+scale_50,greedy,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.9
 scale_50,ga,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 scale_50,sa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 base,greedy,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

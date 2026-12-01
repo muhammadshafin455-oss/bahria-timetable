@@ -12,7 +12,8 @@ Every term of the cost function is a sum of *local* pieces, each keyed by someth
     daily imbalance      per teacher
     course same day      per offering
     preferences, last
-    slot, static hard    per event
+    slot, static hard    per event (teacher and student preferences)
+    building changes     per (section, day)
 
 A move touches only one or two events, so only the pieces keyed by *their* teacher, rooms,
 sections, slots, days and offering can change. CostState keeps all counters up to date and
@@ -27,7 +28,7 @@ from collections import Counter, defaultdict
 from typing import Optional
 
 from .. import config
-from ..cost import _gaps, _overload
+from ..cost import _gaps, _overload, preference_hits
 from ..model import LECTURE, Timetable
 from ..problem import Problem
 
@@ -102,13 +103,10 @@ class CostState:
         for x in range(g, g + e.length):
             cell = divmod(x, S)
             hard += (cell in grid.blocked) + (cell in teacher.unavailable)
-        soft = 0.0
-        prefs = teacher.preferences
-        if prefs:
-            n = ("no_early" in prefs and slot == 0) + ("no_late" in prefs and last >= S - 1)
-            if day < grid.n_days and f"day_off:{grid.days[day]}" in prefs:
-                n += 1
-            soft += self.w["teacher_preference"] * n
+        soft = self.w["teacher_preference"] * preference_hits(teacher.preferences, grid, day, slot, last)
+        soft += self.w["student_preference"] * sum(
+            preference_hits(self.p.sections[sec].preferences, grid, day, slot, last) for sec in e.section_ids
+        )
         if e.kind == LECTURE and last == S - 1:
             soft += self.w["theory_last_slot"]
         return self.hw * hard + soft
@@ -122,6 +120,7 @@ class CostState:
             self.w["section_gaps"] * _gaps(occupied, key[1], self.p.grid)
             + self.w["consecutive_overload"] * _overload(occupied)
             + self.w["room_changes"] * (len(self.sec_rooms[key]) - 1)
+            + self.w["building_changes"] * (len({self.p.rooms[r].building for r in self.sec_rooms[key]}) - 1)
         )
 
     def _teacher_day(self, key) -> float:

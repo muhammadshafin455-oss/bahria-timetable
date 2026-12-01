@@ -7,7 +7,7 @@ import { useStore } from "../store";
 const FILES = [
   { name: "teachers.csv", cols: "teacher_id, name, max_load, part_time, unavailable, preferences" },
   { name: "rooms.csv", cols: "room_id, name, capacity, type (lecture/lab), building" },
-  { name: "sections.csv", cols: "section_id, name, size" },
+  { name: "sections.csv", cols: "section_id, name, size, preferences (student demands)" },
   { name: "courses.csv", cols: "course_id, title, credit_hours, type (lecture/lab)" },
   { name: "offerings.csv", cols: "offering_id, course_id, section_ids (a;b for shared), teacher_id" },
 ];
@@ -94,7 +94,7 @@ export function DataPage() {
             </ul>
             <p className="mt-3 text-[11px] text-slate-500">
               Time cells look like <code className="rounded bg-slate-100 px-1">Mon;Tue-1;Fri-5</code> (a whole day, or day-slot).
-              Preferences: <code className="rounded bg-slate-100 px-1">no_early;no_late;day_off:Fri</code>
+              Preferences (teachers and sections): <code className="rounded bg-slate-100 px-1">no_early;no_late;day_off:Fri</code>
             </p>
           </Card>
           {dataset && <IssuesCard />}
@@ -172,8 +172,15 @@ function DatasetTables({ tab, setTab, query, setQuery }: { tab: Tab; setTab: (t:
         };
       case "sections":
         return {
-          head: ["ID", "Name", "Students"],
-          body: dataset.sections.filter((s) => keep(s.id, s.name)).map((s) => [s.id, s.name, s.size]),
+          head: ["ID", "Name", "Students", "Student demands"],
+          body: dataset.sections
+            .filter((s) => keep(s.id, s.name))
+            .map((s) => [
+              s.id,
+              s.name,
+              s.size,
+              s.preferences.length ? s.preferences.join(", ") : <span className="text-slate-400">none submitted</span>,
+            ]),
         };
       case "courses":
         return {

@@ -35,6 +35,8 @@ SOFT_WEIGHTS: dict[str, float] = {
     "course_same_day": 4.0,  # pedagogy: spread a course's sessions across the week
     "teacher_preference": 3.0,  # below student gaps -> conflict "student gaps vs teacher prefs"
     "teacher_daily_imbalance": 2.0,  # conflict "compact students vs balanced teachers"
+    "building_changes": 2.0,  # walking between blocks costs more than changing room in one block
+    "student_preference": 2.0,  # student demands (e.g. "no classes Friday") submitted to the department
     "room_changes": 1.0,  # conflict "room utilisation vs student convenience"
     "theory_last_slot": 1.0,  # attention drops at the end of the day
 }

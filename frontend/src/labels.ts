@@ -46,6 +46,16 @@ export const SOFT_INFO: Record<string, { label: string; stakeholder: string; des
     stakeholder: "Teachers",
     description: "How far a teacher's busiest day exceeds an even daily spread.",
   },
+  building_changes: {
+    label: "Building changes",
+    stakeholder: "Students",
+    description: "Extra buildings (blocks) a section walks between in one day.",
+  },
+  student_preference: {
+    label: "Student demand ignored",
+    stakeholder: "Students",
+    description: "A section's submitted demand (no early class, no last slot, day off) not honoured.",
+  },
   room_changes: {
     label: "Room changes",
     stakeholder: "Students",
@@ -62,7 +72,8 @@ export const FLAG_INFO: Record<Flag, { label: string; text: string; tone: "rose"
   teacher_clash: { label: "Teacher clash", text: "The teacher has another class at this time.", tone: "rose" },
   room_clash: { label: "Room clash", text: "Another class is booked in this room at the same time.", tone: "rose" },
   section_clash: { label: "Section clash", text: "The section has another class at this time.", tone: "rose" },
-  preference: { label: "Preference", text: "Violates the teacher's time preference.", tone: "amber" },
+  preference: { label: "Teacher preference", text: "Violates the teacher's time preference.", tone: "amber" },
+  student_preference: { label: "Student demand", text: "Violates a time demand submitted by the section's students.", tone: "amber" },
   last_slot: { label: "Last slot", text: "Theory class in the last slot of the day.", tone: "slate" },
 };
 
