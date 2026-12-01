@@ -1,0 +1,4 @@
+target_conflicts,soft_mean,soft_std,hard_mean,runtime_mean_s,feasible_rate
+0.0,247.6,8.5907,0,7.7211,1.0
+0.5,247.6,8.5907,0,7.96,1.0
+1.0,247.6,8.5907,0,8.4704,1.0

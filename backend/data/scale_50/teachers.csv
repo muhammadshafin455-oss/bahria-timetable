@@ -1,0 +1,20 @@
+teacher_id,name,max_load,part_time,unavailable,preferences
+T001,Teacher 01,9,no,Thu-1;Thu-2,day_off:Thu;no_early
+T002,Teacher 02,,no,Wed-4;Wed-5;Wed-6,no_late
+T003,Teacher 03,12,no,,day_off:Wed
+T004,Teacher 04,12,no,,no_early
+T005,Teacher 05,12,no,Mon-4;Mon-5;Mon-6,no_early
+T006,Teacher 06,12,no,,
+T007,Teacher 07,6,yes,Fri;Mon,
+T008,Teacher 08,12,no,Tue-4;Tue-5;Tue-6,
+T009,Teacher 09,12,no,,day_off:Thu
+T010,Teacher 10,12,no,,
+T011,Teacher 11,12,no,,no_early
+T012,Teacher 12,12,no,,
+T013,Teacher 13,6,yes,Mon;Tue,
+T014,Teacher 14,6,yes,Wed;Mon,no_early;day_off:Wed
+T015,Teacher 15,12,no,,
+T016,Teacher 16,9,no,Thu-1;Thu-2,
+T017,Teacher 17,9,no,Mon-1;Mon-2,
+T018,Teacher 18,9,no,Tue-1;Tue-2,
+T001,Teacher 01,9,no,Thu-1;Thu-2,day_off:Thu;no_early
